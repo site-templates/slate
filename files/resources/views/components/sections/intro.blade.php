@@ -16,6 +16,6 @@
     </p>
 
     @foreach ($intro as $paragraph)
-        <div class="statement mt-6 font-display text-pretty">{!! $paragraph->text !!}</div>
+        <div class="statement-body mt-6 font-display text-pretty">{!! $paragraph->text !!}</div>
     @endforeach
 </section>

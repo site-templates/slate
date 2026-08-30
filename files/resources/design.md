@@ -3,7 +3,8 @@
 ## Atmosphere
 A quiet reading site. One narrow column of cool paper, a serif that carries
 the writing, and a slate blue that appears about six times a page and never
-fills anything. There are no cards, no boxes, no buttons and no shadows —
+fills anything. The opening is one greeting and one paragraph, no more. There are no cards,
+no boxes, no buttons and no shadows —
 everything is separated by a hairline or by space. The page looks still until
 you point at it: every list row draws its own hairline in the accent under the
 cursor, and inline links swap a pale slate underline for the accent. Stillness
@@ -35,8 +36,13 @@ never faint.
   page titles, essay titles, list row titles, prose `h2`/`h3`, blockquotes.
 - Text: **Inter** (`cv02 cv03 cv04 cv11`) — labels, meta, descriptions, prose
   body, nav, footer.
-- Statement: `clamp(1.5rem, 1.05rem + 1.9vw, 2rem)` / 1.45. The whole opening
-  block is one size — it is a short letter, not a headline with support.
+- Statement: `clamp(1.5rem, 1.05rem + 1.9vw, 2rem)` / 1.45 — the greeting the
+  portrait sits inside, and the largest type on the site.
+- Statement body: `clamp(1.375rem, 1.271rem + 0.442vw, 1.625rem)` / 1.5 — 26px
+  from desktop down, one step under the greeting. The opening is a short
+  letter, not a headline with support, so the step is small and the voice does
+  not change. It must never exceed the greeting: on a phone the greeting has
+  clamped to 24px, which is what sets this one's floor.
 - Page title: `clamp(2rem, 1.4rem + 2.4vw, 2.75rem)` / 1.1 / -0.02em.
 - Body and meta: `text-base` on mobile, `sm:text-sm` from the small
   breakpoint. Prose is 16px on `--spacing(7)` leading, capped at 66ch.

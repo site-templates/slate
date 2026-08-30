@@ -1,9 +1,6 @@
 [
     {
-        "text": "<p>I design software and write about the craft of it. Most of my work is the unglamorous middle: the state nobody specced, the empty screen, the error message that has to be honest and kind at the same time.</p>"
-    },
-    {
-        "text": "<p>Right now I build interfaces for a small team in Copenhagen, keep a handful of <a href=\"/projects\">tools</a> alive, and publish an <a href=\"/writing\">essay</a> when I have actually finished thinking about something.</p>"
+        "text": "<p>I design software and write about the craft of it. Right now I build interfaces for a small team in Copenhagen, keep a handful of <a href=\"/projects\">tools</a> alive, and publish an <a href=\"/writing\">essay</a> when I have actually finished thinking about something.</p>"
     },
     {
         "text": "<p><a href=\"/about\">More about me</a>, or <a href=\"mailto:elias@eliasward.com\">say hello</a>.</p>"
