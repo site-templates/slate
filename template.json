@@ -4,7 +4,7 @@
     "description": "A quiet personal site — an inline portrait inside the opening sentence, hairline lists of writing and projects that light up under the cursor, and a serif reading column.",
     "icon": "🖋️",
     "repo": "https://github.com/site-templates/slate",
-    "order": 33,
+    "order": 37,
     "category": "blog",
     "theme": "light",
     "accent": "#35506E",
