@@ -1,0 +1,44 @@
+[
+    {
+        "name": "Marginalia",
+        "description": "A reading app that keeps your notes beside the text instead of in a separate graveyard.",
+        "year": "2026",
+        "link": "https://github.com/eliasward/marginalia",
+        "external": "1"
+    },
+    {
+        "name": "Fieldnotes",
+        "description": "A monthly letter about interface work. Roughly a thousand words, no images, no tracking.",
+        "year": "2025",
+        "link": "https://buttondown.email/eliasward",
+        "external": "1"
+    },
+    {
+        "name": "Vane",
+        "description": "A status page that is one HTML file and a cron job. Deliberately impossible to outgrow.",
+        "year": "2025",
+        "link": "https://github.com/eliasward/vane",
+        "external": "1"
+    },
+    {
+        "name": "Ledger",
+        "description": "Plain-text bookkeeping for freelancers who file once a year and dread it for the other eleven months.",
+        "year": "2024",
+        "link": "https://github.com/eliasward/ledger",
+        "external": "1"
+    },
+    {
+        "name": "Quietype",
+        "description": "A typography playground for comparing type scales at real reading sizes, on real paragraphs.",
+        "year": "2023",
+        "link": "https://github.com/eliasward/quietype",
+        "external": "1"
+    },
+    {
+        "name": "Sixteen",
+        "description": "A colour palette tool built around contrast ratios first and hue second. Sixteen colours, no more.",
+        "year": "2022",
+        "link": "https://github.com/eliasward/sixteen",
+        "external": "1"
+    }
+]

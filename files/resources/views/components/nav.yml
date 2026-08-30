@@ -1,0 +1,25 @@
+# The visual editor's contract for nav.blade.php.
+# The links live in resources/data/site.json (nav_links) so every page shares
+# one copy; editing them here edits them everywhere.
+title: Navigation
+description: The name on the left, the sections on the right
+fields:
+    name:
+        type: text
+        label: Name
+        default: "Elias Ward"
+    links:
+        type: repeater
+        label: Links
+        add_button_label: "Add link"
+        item_label: text
+        source: site.nav_links
+        sub_fields:
+            text:
+                type: text
+                label: Label
+                default: "New link"
+            url:
+                type: url
+                label: URL
+                default: "/"

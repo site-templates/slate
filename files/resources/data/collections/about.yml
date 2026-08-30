@@ -1,0 +1,3 @@
+# Column types for about.json — the long-form copy on the about page.
+fields:
+    text: { type: richtext }

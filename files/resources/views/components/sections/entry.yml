@@ -1,0 +1,10 @@
+# The visual editor's contract for sections/entry.blade.php.
+# The title, date, reading time and body are bound to the matched entry of
+# the writing collection, so they are edited under Content rather than here.
+title: Essay
+description: One essay — title, meta, and body
+fields:
+    showMeta:
+        type: toggle
+        label: Show the date and reading time
+        default: "1"

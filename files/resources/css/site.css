@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+@theme {
+    /* Cool paper. Never pure white — white makes long-form reading glare,
+       and the faint blue in the ground is what makes the slate accent read
+       as considered rather than arbitrary. */
+    --color-canvas: #F6F7F8;
+    --color-surface: #FFFFFF;
+    --color-ink: #14181C;
+    /* Long-form reading. Softer than ink over a whole essay, still 11:1. */
+    --color-body: #2F3841;
+    --color-muted: #5B6672;
+    /* Decorative ONLY — list markers. It does not clear AA at any size, so it
+       never carries text, not even a date. */
+    --color-faint: #97A1AC;
+    --color-line: #E2E6EA;
+    --color-accent: #35506E;
+    --color-accent-ink: #FFFFFF;
+    /* The resting underline under an inline link. The link is ink; only the
+       underline is coloured, until you point at it. */
+    --color-highlight: #9DB8D2;
+
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-sans--font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    --font-display: "Newsreader", ui-serif, Georgia, serif;
+}
+
+body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+}
+
+/* ---------------------------------------------------------------
+   Display sizes
+   --------------------------------------------------------------- */
+
+/* The opening block on the home page. One size for the whole block, the way
+   a letter is one size — the greeting and the paragraphs under it are the
+   same voice, not a headline and its supporting copy. */
+@utility statement {
+    font-size: clamp(1.5rem, 1.05rem + 1.9vw, 2rem);
+    line-height: 1.45;
+    letter-spacing: -0.011em;
+}
+
+@utility display-page {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+/* ---------------------------------------------------------------
+   The inline portrait — the signature.
+   The avatar sits inside the opening sentence, on the baseline, scaled to
+   the line it lives in, so the page introduces the person typographically
+   instead of hanging a photograph above the text.
+   --------------------------------------------------------------- */
+.portrait {
+    /* Preflight makes every image a block, which would drop the portrait onto
+       a line of its own. It belongs in the sentence. */
+    display: inline;
+    width: 1.05em;
+    height: 1.05em;
+    border-radius: 9999px;
+    object-fit: cover;
+    vertical-align: -0.18em;
+    outline: 1px solid rgb(20 24 28 / 0.08);
+    outline-offset: -1px;
+}
+
+/* ---------------------------------------------------------------
+   Inline links — ink text over a pale slate underline that becomes the
+   accent under the cursor. Colour swaps are instant: a fading link reads
+   as lag, not as polish.
+   --------------------------------------------------------------- */
+.statement a,
+.prose a,
+.inline-link {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-highlight);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.statement a:hover,
+.prose a:hover,
+.inline-link:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+}
+
+.statement a:active,
+.prose a:active,
+.inline-link:active {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+}
+
+.statement a:focus-visible,
+.prose a:focus-visible,
+.inline-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------
+   The lit line — the second half of the signature, and the whole
+   interaction language of the template.
+
+   Every list row sits on a hairline. Pointing at a row draws that hairline
+   in the accent from the left, steps the title 3px into the margin, and
+   resolves the trailing meta from faint to ink. The row's default state is
+   fully readable, so a browser that refuses the motion loses nothing.
+   --------------------------------------------------------------- */
+.row {
+    position: relative;
+}
+
+.row::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 1px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.row:hover::after,
+.row:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.row:hover .row-title {
+    color: var(--color-accent);
+}
+
+/* Marks a link that leaves the site. Sized against the title it follows
+   rather than in fixed pixels, and it takes the title's colour with it. */
+.link-arrow {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    vertical-align: 0.04em;
+    margin-left: 0.28em;
+    fill: currentColor;
+    opacity: 0.45;
+}
+
+.row:hover .link-arrow {
+    opacity: 1;
+}
+
+.row:hover .row-meta {
+    color: var(--color-ink);
+}
+
+/* A touch screen has no pointer to ask the question with, so the press itself
+   has to be the answer. The row lights on contact, exactly as it would under
+   a cursor. */
+.row:active::after {
+    transform: scaleX(1);
+}
+
+.row:active .row-title,
+.row:active .row-meta {
+    color: var(--color-accent);
+}
+
+.row:active .link-arrow {
+    opacity: 1;
+}
+
+.row:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .row::after {
+        transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .row-title {
+        transition: translate 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .row:hover .row-title {
+        translate: 3px 0;
+    }
+}
+
+/* ---------------------------------------------------------------
+   Prose — raw entry HTML, where utilities cannot reach the elements.
+   Sans body, serif subheads: the same pairing the rest of the site uses.
+   --------------------------------------------------------------- */
+.prose {
+    font-size: var(--text-base);
+    line-height: --spacing(7);
+    color: var(--color-body);
+}
+
+.prose > * + * {
+    margin-top: --spacing(6);
+}
+
+.prose h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-2xl);
+    line-height: --spacing(8);
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+}
+
+.prose h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-xl);
+    line-height: --spacing(7);
+    color: var(--color-ink);
+}
+
+.prose > * + h2 {
+    margin-top: --spacing(12);
+}
+
+.prose > * + h3 {
+    margin-top: --spacing(10);
+}
+
+.prose > h2 + *,
+.prose > h3 + * {
+    margin-top: --spacing(4);
+}
+
+.prose strong {
+    font-weight: 600;
+    color: var(--color-ink);
+}
+
+.prose em {
+    font-style: italic;
+}
+
+.prose ul,
+.prose ol {
+    padding-left: --spacing(5);
+}
+
+.prose ul {
+    list-style-type: disc;
+}
+
+.prose ol {
+    list-style-type: decimal;
+}
+
+.prose li::marker {
+    color: var(--color-faint);
+}
+
+.prose li + li {
+    margin-top: --spacing(2);
+}
+
+.prose blockquote {
+    border-left: 1px solid var(--color-accent);
+    padding-left: --spacing(6);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-xl);
+    line-height: --spacing(8);
+    color: var(--color-ink);
+}
+
+.prose code {
+    font-size: var(--text-sm);
+    background-color: rgb(20 24 28 / 0.05);
+    padding: --spacing(0.5) --spacing(1.5);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+}
+
+.prose pre {
+    background-color: var(--color-ink);
+    color: #E7EBEF;
+    padding: --spacing(5);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+    font-size: var(--text-sm);
+    line-height: --spacing(6);
+}
+
+.prose pre code {
+    background-color: transparent;
+    padding: 0;
+    color: inherit;
+}
+
+.prose img {
+    width: 100%;
+    border-radius: min(1vw, 8px);
+    outline: 1px solid rgb(20 24 28 / 0.06);
+    outline-offset: -1px;
+}
+
+.prose hr {
+    border-color: var(--color-line);
+}
+
+/* A paragraph row of the opening block may hold more than one paragraph. */
+.statement > p + p {
+    margin-top: --spacing(6);
+}

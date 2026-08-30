@@ -1,0 +1,29 @@
+# The visual editor's contract for sections/elsewhere.blade.php.
+# The links live in resources/data/site.json (elsewhere) because they belong
+# to the person, not to any one page.
+title: Elsewhere
+description: Email and profiles, as a wrapped row of links
+fields:
+    heading:
+        type: text
+        label: Label
+        default: "Elsewhere"
+    showHeading:
+        type: toggle
+        label: Show the label
+        default: "1"
+    links:
+        type: repeater
+        label: Links
+        add_button_label: "Add link"
+        item_label: text
+        source: site.elsewhere
+        sub_fields:
+            text:
+                type: text
+                label: Label
+                default: "New link"
+            url:
+                type: url
+                label: URL
+                default: "https://example.com"

@@ -1,0 +1,17 @@
+# The visual editor's contract for sections/page-header.blade.php.
+title: Page opening
+description: The page title and the sentence under it
+fields:
+    title:
+        type: text
+        label: Title
+        default: "Writing"
+    intro:
+        type: textarea
+        label: Introduction
+        rows: 3
+        default: ""
+    showIntro:
+        type: toggle
+        label: Show the introduction
+        default: "1"

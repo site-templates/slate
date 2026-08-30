@@ -1,0 +1,4 @@
+# Column types for now.json — the rows of the Now rail on the about page.
+fields:
+    label: { type: text }
+    text: { type: textarea }

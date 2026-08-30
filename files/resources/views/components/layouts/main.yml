@@ -1,0 +1,19 @@
+# The visual editor's contract for layouts/main.blade.php.
+# One layout serves every page. The document title and description are set
+# per page; `current` tells the nav which link to mark.
+title: Page layout
+description: The document shell — fonts, nav, and footer
+fields:
+    title:
+        type: text
+        label: Browser tab title
+        default: "Elias Ward"
+    description:
+        type: textarea
+        label: Search description
+        rows: 3
+        default: "Elias Ward designs software and writes about the craft of it. Essays, projects, and what he is working on now."
+    current:
+        type: text
+        label: Current path (marks the active nav link)
+        default: "/"

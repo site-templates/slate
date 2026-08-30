@@ -1,0 +1,16 @@
+# The visual editor's contract for sections/about-body.blade.php.
+# The copy lives in resources/data/collections/about.json.
+title: About copy
+description: The long-form part of the about page
+fields:
+    about:
+        type: repeater
+        label: Sections
+        add_button_label: "Add section"
+        item_label: text
+        source: about
+        sub_fields:
+            text:
+                type: richtext
+                label: Copy
+                default: "<p>A new section.</p>"

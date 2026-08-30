@@ -1,0 +1,4 @@
+# Column types for intro.json — the paragraphs under the opening sentence on
+# the home page. They are rich text so they can carry links.
+fields:
+    text: { type: richtext }

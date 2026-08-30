@@ -1,0 +1,33 @@
+# The visual editor's contract for sections/now.blade.php.
+# The rows live in resources/data/collections/now.json.
+title: Now
+description: What is current, as a dated rail
+fields:
+    heading:
+        type: text
+        label: Label
+        default: "Now"
+    note:
+        type: text
+        label: Note beside the label
+        default: ""
+    showNote:
+        type: toggle
+        label: Show the note
+        default: "1"
+    now:
+        type: repeater
+        label: Rows
+        add_button_label: "Add row"
+        item_label: label
+        source: now
+        sub_fields:
+            label:
+                type: text
+                label: Label
+                default: "Reading"
+            text:
+                type: textarea
+                label: Detail
+                rows: 2
+                default: ""

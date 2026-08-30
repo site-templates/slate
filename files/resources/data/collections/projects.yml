@@ -1,0 +1,8 @@
+# Column types for projects.json. `external` marks a project hosted somewhere
+# else, which adds the small arrow beside its name.
+fields:
+    name: { type: text }
+    description: { type: textarea }
+    year: { type: text }
+    link: { type: url }
+    external: { type: toggle }

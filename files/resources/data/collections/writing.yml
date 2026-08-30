@@ -1,0 +1,11 @@
+# Column types for writing.json — the source of truth the builder reads.
+# `content` opens in the rich editor; it is the body of the essay served at
+# /writing/{slug} by pages/writing/[writing.slug].blade.php.
+fields:
+    title: { type: text }
+    slug: { type: text }
+    link: { type: url }
+    description: { type: textarea }
+    dateFormatted: { type: text }
+    readTime: { type: text }
+    content: { type: richtext }

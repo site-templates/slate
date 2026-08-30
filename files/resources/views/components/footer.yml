@@ -1,0 +1,24 @@
+# The visual editor's contract for footer.blade.php.
+# The links live in resources/data/site.json (footer_links).
+title: Footer
+description: The small print and the outbound links
+fields:
+    note:
+        type: text
+        label: Small print
+        default: "© 2026 Elias Ward"
+    links:
+        type: repeater
+        label: Links
+        add_button_label: "Add link"
+        item_label: text
+        source: site.footer_links
+        sub_fields:
+            text:
+                type: text
+                label: Label
+                default: "New link"
+            url:
+                type: url
+                label: URL
+                default: "https://example.com"

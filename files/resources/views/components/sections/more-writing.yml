@@ -1,0 +1,9 @@
+# The visual editor's contract for sections/more-writing.blade.php.
+# The entries are bound to the writing collection; only the label is set here.
+title: More writing
+description: The rest of the collection, at the foot of an essay
+fields:
+    heading:
+        type: text
+        label: Label
+        default: "More writing"

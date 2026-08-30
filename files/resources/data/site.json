@@ -1,0 +1,51 @@
+{
+    "name": "Elias Ward",
+    "role": "Designer and engineer",
+    "email": "elias@eliasward.com",
+    "nav_links": [
+        {
+            "text": "Writing",
+            "url": "/writing"
+        },
+        {
+            "text": "Projects",
+            "url": "/projects"
+        },
+        {
+            "text": "About",
+            "url": "/about"
+        }
+    ],
+    "elsewhere": [
+        {
+            "text": "Email",
+            "url": "mailto:elias@eliasward.com"
+        },
+        {
+            "text": "GitHub",
+            "url": "https://github.com/eliasward"
+        },
+        {
+            "text": "Mastodon",
+            "url": "https://mastodon.social/@eliasward"
+        },
+        {
+            "text": "Newsletter",
+            "url": "https://buttondown.email/eliasward"
+        }
+    ],
+    "footer_links": [
+        {
+            "text": "Email",
+            "url": "mailto:elias@eliasward.com"
+        },
+        {
+            "text": "GitHub",
+            "url": "https://github.com/eliasward"
+        },
+        {
+            "text": "RSS",
+            "url": "/feed.xml"
+        }
+    ]
+}

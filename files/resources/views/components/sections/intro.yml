@@ -1,0 +1,34 @@
+# The visual editor's contract for sections/intro.blade.php.
+# The paragraphs live in resources/data/collections/intro.json so they can
+# carry links; the opening sentence is plain text so the portrait can sit
+# inside it.
+title: Opening
+description: The portrait, the greeting, and the paragraphs under it
+fields:
+    greeting:
+        type: text
+        label: Opening sentence
+        default: "Hello, I am Elias Ward."
+    showPortrait:
+        type: toggle
+        label: Show the portrait in the sentence
+        default: "1"
+    avatar:
+        type: image
+        label: Portrait
+        default: "/images/avatar.jpg"
+    avatarAlt:
+        type: text
+        label: Portrait description
+        default: "Elias Ward"
+    intro:
+        type: repeater
+        label: Paragraphs
+        add_button_label: "Add paragraph"
+        item_label: text
+        source: intro
+        sub_fields:
+            text:
+                type: richtext
+                label: Paragraph
+                default: "<p>A new paragraph.</p>"
