@@ -120,36 +120,49 @@ body {
 }
 
 /* ---------------------------------------------------------------
-   The lit line — the second half of the signature, and the whole
+   The marginal tick — the second half of the signature, and the whole
    interaction language of the template.
 
-   Every list row sits on a hairline. Pointing at a row draws that hairline
-   in the accent from the left, steps the title 3px into the margin, and
-   resolves the trailing meta from faint to ink. The row's default state is
-   fully readable, so a browser that refuses the motion loses nothing.
+   The hairlines between rows are structure, so the pointer never touches
+   them. Instead a short accent rule draws itself in the margin beside the
+   row, the way you would mark a line in a printed list, and the title steps
+   3px after it. The row's default state is fully readable, so a browser that
+   refuses the motion loses only the drawing, never the mark.
    --------------------------------------------------------------- */
 .row {
     position: relative;
 }
 
-.row::after {
+.row-title {
+    position: relative;
+}
+
+.row-title::before {
     content: "";
     position: absolute;
-    inset-inline: 0;
-    bottom: -1px;
+    left: -1.125rem;
+    top: 0.6em;
+    width: 0.5rem;
     height: 1px;
     background-color: var(--color-accent);
     transform: scaleX(0);
     transform-origin: left;
 }
 
-.row:hover::after,
-.row:focus-visible::after {
+.row:hover .row-title::before,
+.row:focus-visible .row-title::before,
+.row:active .row-title::before {
     transform: scaleX(1);
 }
 
-.row:hover .row-title {
+.row:hover .row-title,
+.row:active .row-title {
     color: var(--color-accent);
+}
+
+.row:hover .row-meta,
+.row:active .row-meta {
+    color: var(--color-ink);
 }
 
 /* Marks a link that leaves the site. Sized against the title it follows
@@ -164,26 +177,7 @@ body {
     opacity: 0.45;
 }
 
-.row:hover .link-arrow {
-    opacity: 1;
-}
-
-.row:hover .row-meta {
-    color: var(--color-ink);
-}
-
-/* A touch screen has no pointer to ask the question with, so the press itself
-   has to be the answer. The row lights on contact, exactly as it would under
-   a cursor. */
-.row:active::after {
-    transform: scaleX(1);
-}
-
-.row:active .row-title,
-.row:active .row-meta {
-    color: var(--color-accent);
-}
-
+.row:hover .link-arrow,
 .row:active .link-arrow {
     opacity: 1;
 }
@@ -195,8 +189,8 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .row::after {
-        transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    .row-title::before {
+        transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .row-title {

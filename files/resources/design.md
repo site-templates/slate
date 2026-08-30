@@ -6,9 +6,9 @@ the writing, and a slate blue that appears about six times a page and never
 fills anything. The opening is one greeting and one paragraph, no more. There are no cards,
 no boxes, no buttons and no shadows —
 everything is separated by a hairline or by space. The page looks still until
-you point at it: every list row draws its own hairline in the accent under the
-cursor, and inline links swap a pale slate underline for the accent. Stillness
-is the design; the interaction is the personality.
+you point at it: a short accent tick draws itself in the margin beside the row
+under the cursor, and inline links swap a pale slate underline for the accent.
+Stillness is the design; the interaction is the personality.
 
 ## Colors
 | Token | Hex | Role |
@@ -64,9 +64,14 @@ sticky bar, no hamburger: three short links fit at 320px, so no script ships.
 Lists are the site's one structural idea. A label sits above a hairline, rows
 sit under it, and each row is a single anchor containing the title, an
 optional description, and a trailing meta value. Give any new list the same
-grammar (`.row`, `.row-title`, `.row-meta`) and it inherits the lit line for
-free. Rows that are not links — the Now rail — use a description list and do
-not light up, because nothing there can be clicked.
+grammar (`.row`, `.row-title`, `.row-meta`) and it inherits the marginal tick
+for free. Rows that are not links — the Now rail — use a description list and
+never tick, because nothing there can be clicked.
+
+The hairlines between rows are structure, so the pointer never touches them:
+a rule that lights up reads as an underline drawn beneath a whole block, and
+it competes with the very grid it belongs to. The response happens beside the
+row instead.
 
 ## Voice
 First person, plain, specific, a touch dry. Concrete nouns over abstractions.
@@ -79,7 +84,8 @@ the reader is intelligent and busy.
 - No buttons. This site has links; a filled pill would be the loudest object
   on the page and would not be pointing anywhere important.
 - No colour transitions. Colour answers a question the pointer just asked, so
-  it is instant; only geometry (the lit line, the 3px title step) has duration.
+  it is instant; only geometry (the tick drawing itself, the 3px title step)
+  has duration.
 - No scroll reveals. Content is visible on arrival — it survives a reduced
   motion setting, a failed script, and a screenshot taken in a hidden tab.
 - Never put `faint` on any text, and never fill an area with the accent.
