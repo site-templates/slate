@@ -21,7 +21,7 @@
     <ul role="list" class="border-t border-line">
         @foreach ($projects as $entry)
             <li class="border-b border-line">
-                <a href="{{ $entry->link }}" class="row flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-6">
+                <a href="{{ $entry->link }}" target="_blank" rel="noopener" class="row flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-6">
                     <div class="min-w-0 sm:flex-1">
                         <div class="row-title font-display text-lg text-pretty text-ink">{{ $entry->name }}@if ($entry->external)<svg viewBox="0 0 16 16" class="link-arrow" aria-hidden="true"><path d="M4.22 11.78a.75.75 0 0 1 0-1.06L9.44 5.5H5.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.22 5.22a.75.75 0 0 1-1.06 0Z"/></svg>@endif</div>
                         <div class="mt-1 max-w-[56ch] text-base text-pretty text-muted sm:text-sm">{{ $entry->description }}</div>

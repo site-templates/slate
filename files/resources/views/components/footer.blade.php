@@ -10,7 +10,7 @@
         <ul role="list" class="flex flex-wrap items-baseline gap-x-5 gap-y-2">
             @foreach ($links as $link)
                 <li>
-                    <a href="{{ $link->url }}" class="inline-block py-3 -my-3 text-muted hover:text-accent active:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{{ $link->text }}</a>
+                    <a href="{{ $link->url }}" target="_blank" rel="noopener" class="inline-block py-3 -my-3 text-muted hover:text-accent active:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{{ $link->text }}</a>
                 </li>
             @endforeach
         </ul>
