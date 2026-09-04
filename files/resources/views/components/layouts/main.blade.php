@@ -16,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..600;1,14..32,400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
     @vite(['resources/css/site.css'])
 </head>
-<body class="isolate bg-canvas font-sans text-ink">
+<body class="isolate bg-canvas font-sans text-ink" data-instant-navigation>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-canvas">Skip to content</a>
     <x-nav :links="$site->nav_links" :current="$current"/>
     <main id="main">
